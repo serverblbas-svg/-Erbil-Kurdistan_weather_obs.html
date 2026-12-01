@@ -93,58 +93,41 @@ function getWeatherDescription(code) {
 }
 
 async function loadWeather() {
-    const status = document.getElementById("status-text");
-
     try {
-        status.textContent = "نوێکردنەوەی کەشوهەوا...";
+        let temperature;
+        let code = null;
+        let isDay = true;
 
-        const response = await fetch(API_URL, {
-            cache: "no-store"
-        });
-
-        if (!response.ok) {
-            throw new Error("Weather API unavailable");
+        try {
+            const response = await fetch(API_URL);
+            if (!response.ok) throw new Error("Open-Meteo unavailable");
+            const data = await response.json();
+            if (!data.current || data.current.temperature_2m == null) {
+                throw new Error("No current weather data");
+            }
+            temperature = Math.round(data.current.temperature_2m);
+            code = data.current.weather_code;
+            isDay = data.current.is_day === 1;
+        } catch (primaryError) {
+            const fallbackResponse = await fetch("https://wttr.in/Erbil?format=j1");
+            if (!fallbackResponse.ok) throw new Error("Weather services unavailable");
+            const fallbackData = await fallbackResponse.json();
+            const current = fallbackData.current_condition && fallbackData.current_condition[0];
+            if (!current || current.temp_C == null) {
+                throw new Error("No fallback weather data");
+            }
+            temperature = Math.round(Number(current.temp_C));
         }
 
-        const data = await response.json();
-        const current = data.current;
+        document.getElementById("temp-val").textContent = temperature + "°C";
 
-        if (!current) {
-            throw new Error("No current weather data");
+        if (code !== null) {
+            const weather = getWeatherDescription(code);
+            let emoji = weather[0];
+            if (!isDay && (code === 0 || code === 1)) emoji = "🌙";
+            document.getElementById("weather-icon").textContent = emoji;
         }
-
-        const temperature = Math.round(current.temperature_2m);
-        const humidity = Math.round(current.relative_humidity_2m);
-        const wind = Math.round(current.wind_speed_10m);
-        const code = current.weather_code;
-        const isDay = current.is_day === 1;
-
-        const weather = getWeatherDescription(code);
-        let emoji = weather[0];
-
-        if (!isDay && (code === 0 || code === 1)) {
-            emoji = "🌙";
-        }
-
-        document.getElementById("temp-val").textContent =
-            temperature + "°C";
-
-        document.getElementById("weather-icon").textContent = emoji;
-        document.getElementById("cond-text").textContent = weather[1];
-
-        const updatedAt = new Date();
-
-        document.getElementById("status-text").textContent =
-            "نوێکراوە: " +
-            updatedAt.toLocaleTimeString("en-GB", {
-                timeZone: "Asia/Baghdad",
-                hour: "2-digit",
-                minute: "2-digit",
-                hour12: false
-            });
-
     } catch (error) {
-        status.textContent = "کەشوهەوا بەردەست نییە - دووبارە هەوڵدەدات...";
         console.error("Weather loading error:", error);
     }
 }
