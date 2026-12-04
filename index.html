@@ -24,7 +24,9 @@ html, body {
 }
 .city { font-size:30px; font-weight:800; color:#dceeff; white-space:nowrap; letter-spacing:.3px; }
 .weather-icon { font-size:36px; line-height:1.1; filter:drop-shadow(0 3px 8px rgba(0,0,0,.3)); }
+.temp-time-row { display:flex; align-items:center; justify-content:center; gap:10px; direction:ltr; width:100%; }
 .temp { font-size:36px; font-weight:800; line-height:1; direction:ltr; color:#fff; letter-spacing:-1px; }
+.clock { font-size:21px; font-weight:700; line-height:1; color:#dceeff; font-variant-numeric:tabular-nums; white-space:nowrap; }
 .condition { font-size:36px; font-weight:700; color:#e7f2ff; white-space:nowrap; }
 .extra-info {
  width:100%; margin-top:0px; padding-top:0px; border-top:1px solid rgba(255,255,255,.22);
@@ -45,11 +47,27 @@ html, body {
     <div class="weather-circle">
         <div class="city">📍 Erbil, Iraq</div>
         <div class="weather-icon" id="weather-icon">🌤️</div>
-        <div class="temp" id="temp-val">--°C</div>
+        <div class="temp-time-row">
+            <div class="temp" id="temp-val">--°C</div>
+            <div class="clock" id="clock">--:--:--</div>
+        </div>
     </div>
 </div>
 
 <script>
+function updateClock() {
+    const now = new Date();
+    document.getElementById("clock").textContent = now.toLocaleTimeString("en-GB", {
+        timeZone: "Asia/Baghdad",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+    });
+}
+updateClock();
+setInterval(updateClock, 1000);
+
 const API_URL =
     "https://api.open-meteo.com/v1/forecast" +
     "?latitude=36.1911" +
