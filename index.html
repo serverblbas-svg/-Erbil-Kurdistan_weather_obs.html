@@ -13,9 +13,9 @@ html, body {
 }
 .weather-widget-container { position:fixed; top:53px; right:93px; z-index:9999; }
 .weather-circle {
- width:260px; height:160px; min-height:160px; border:1px solid #14304b;
+ width:260px; height:160px; min-height:160px; border:1px solid #14264b;
  border-radius:12px;
- background:linear-gradient(145deg, #06132d 0%, #030914 100%);
+ background:linear-gradient(145deg, #06132d 0%, #026914 100%);
  box-shadow:none;
  backdrop-filter:none; -webkit-backdrop-filter:none;
  color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center;
@@ -32,24 +32,24 @@ html, body {
  70% { transform:scale(0.985); }
  100% { transform:scale(1); }
 }
-.city { font-size:28px; font-weight:800; color:#dceeff; white-space:nowrap; letter-spacing:.3px; line-height:1.1; }
-.weather-icon { font-size:24px; line-height:1; filter:drop-shadow(0 3px 8px rgba(0,0,0,.3)); flex-shrink:0; }
+.city { font-size:26px; font-weight:800; color:#dceeff; white-space:nowrap; letter-spacing:.3px; line-height:1.1; }
+.weather-icon { font-size:26px; line-height:1; filter:drop-shadow(0 3px 8px rgba(0,0,0,.3)); flex-shrink:0; }
 .temp-time-row { display:flex; align-items:center; justify-content:center; gap:5px; direction:ltr; width:100%; }
-.temp { font-size:22px; font-weight:800; line-height:1; direction:ltr; color:#fff; letter-spacing:-0.5px; white-space:nowrap; }
-.separator { font-size:22px; font-weight:800; line-height:1; color:#9fc5e9; }
-.clock { font-size:21px; font-weight:700; line-height:1; color:#dceeff; font-variant-numeric:tabular-nums; white-space:nowrap; }
-.condition { font-size:30px; font-weight:700; color:#e7f2ff; white-space:nowrap; }
+.temp { font-size:26px; font-weight:800; line-height:1; direction:ltr; color:#fff; letter-spacing:-0.5px; white-space:nowrap; }
+.separator { font-size:26px; font-weight:800; line-height:1; color:#9fc5e9; }
+.clock { font-size:26px; font-weight:700; line-height:1; color:#dceeff; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.condition { font-size:26px; font-weight:700; color:#e7f2ff; white-space:nowrap; }
 .extra-info {
  width:100%; margin-top:0px; padding-top:0px; border-top:1px solid rgba(255,255,255,.22);
- color:#d6e6f7; font-size:30px; font-weight:600; line-height:1.5;
+ color:#d6e6f7; font-size:26px; font-weight:600; line-height:1.5;
 }
-.status { font-size:30px; color:#9fc5e9; margin-top:0px; font-weight:600; }
+.status { font-size:26px; color:#9fc5e9; margin-top:0px; font-weight:600; }
 @media (max-width:400px) {
- .weather-widget-container { top:0px; left:30px; }
+ .weather-widget-container { top:0px; left:26px; }
  .weather-circle { width:250px; height:155px; min-height:155px; padding:12px; border-radius:10px; }
- .weather-icon { font-size:22px; }
- .temp, .separator { font-size:21px; }
- .clock { font-size:20px; }
+ .weather-icon { font-size:26px; }
+ .temp, .separator { font-size:26px; }
+ .clock { font-size:26px; }
 }
 </style>
 </head>
@@ -119,7 +119,7 @@ setInterval(updateClock, 1000);
 
 const API_URL =
     "https://api.open-meteo.com/v1/forecast" +
-    "?latitude=30.1911" +
+    "?latitude=26.1911" +
     "&longitude=44.0092" +
     "¤t=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day" +
     "&timezone=Asia%2FBaghdad";
