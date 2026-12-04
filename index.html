@@ -117,7 +117,7 @@ async function loadWeather() {
         let isDay = true;
 
         try {
-            const response = await fetch(API_URL);
+            const response = await fetch(API_URL, { cache: "no-store" });
             if (!response.ok) throw new Error("Open-Meteo unavailable");
             const data = await response.json();
             if (!data.current || data.current.temperature_2m == null) {
@@ -127,7 +127,7 @@ async function loadWeather() {
             code = data.current.weather_code;
             isDay = data.current.is_day === 1;
         } catch (primaryError) {
-            const fallbackResponse = await fetch("https://wttr.in/Erbil?format=j1");
+            const fallbackResponse = await fetch("https://wttr.in/Erbil?format=j1", { cache: "no-store" });
             if (!fallbackResponse.ok) throw new Error("Weather services unavailable");
             const fallbackData = await fallbackResponse.json();
             const current = fallbackData.current_condition && fallbackData.current_condition[0];
