@@ -67,7 +67,7 @@ html, body {
     <div class="weather-circle" id="weather-box">
         <div class="city">📍 Erbil, Iraq</div>
         <div class="temp-time-row">
-            <span class="weather-icon" id="weather-icon">🌡️</span>
+            <span class="weather-icon" id="weather-icon">☀️</span>
             <div class="temp" id="temp-val">--°C</div>
             <span class="separator">,</span>
             <div class="clock" id="clock">--:-- --</div>
@@ -582,39 +582,25 @@ const API_URL =
     "¤t=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,is_day" +
     "&timezone=Asia%2FBaghdad";
 
-function getWeatherDescription(code) {
-    const descriptions = {
-        0: ["☀️", "Clear Sky"],
-        1: ["🌤️", "Mainly Clear"],
-        2: ["⛅", "Partly Cloudy"],
-        3: ["☁️", "Overcast"],
-        45: ["🌫️", "Fog"],
-        48: ["🌫️", "Depositing Rime Fog"],
-        51: ["🌦️", "Light Drizzle"],
-        53: ["🌦️", "Moderate Drizzle"],
-        55: ["🌧️", "Dense Drizzle"],
-        56: ["🌧️", "Light Freezing Drizzle"],
-        57: ["🌧️", "Dense Freezing Drizzle"],
-        61: ["🌦️", "Light Rain"],
-        63: ["🌧️", "Moderate Rain"],
-        65: ["🌧️", "Heavy Rain"],
-        66: ["🌧️", "Light Freezing Rain"],
-        67: ["🌧️", "Heavy Freezing Rain"],
-        71: ["🌨️", "Light Snowfall"],
-        73: ["🌨️", "Moderate Snowfall"],
-        75: ["❄️", "Heavy Snowfall"],
-        77: ["❄️", "Snow Grains"],
-        80: ["🌦️", "Light Rain Showers"],
-        81: ["🌧️", "Moderate Rain Showers"],
-        82: ["⛈️", "Violent Rain Showers"],
-        85: ["🌨️", "Light Snow Showers"],
-        86: ["❄️", "Heavy Snow Showers"],
-        95: ["⛈️", "Thunderstorm"],
-        96: ["⛈️", "Thunderstorm with Hail"],
-        99: ["⛈️", "Severe Thunderstorm with Hail"]
-    };
-
-    return descriptions[code] || ["🌡️", "Current Weather"];
+function getWeatherIcon(code, isDay) {
+    if (code === 0) {
+        return isDay ? "☀️" : "🌙";
+    } else if (code >= 1 && code <= 3) {
+        return code === 1 && !isDay ? "🌙" : "⛅";
+    } else if (code === 45 || code === 48) {
+        return "🌫️";
+    } else if (code >= 51 && code <= 67) {
+        return "🌧️";
+    } else if (code >= 71 && code <= 77) {
+        return "❄️";
+    } else if (code >= 80 && code <= 82) {
+        return "🌧️";
+    } else if (code >= 85 && code <= 86) {
+        return "❄️";
+    } else if (code >= 95) {
+        return "⚡";
+    }
+    return isDay ? "☀️" : "🌙";
 }
 
 function mapWttrCodeToWmo(wttrCode) {
@@ -665,16 +651,7 @@ async function loadWeather() {
         }
 
         document.getElementById("temp-val").textContent = temperature + "°C";
-
-        const iconEl = document.getElementById("weather-icon");
-        if (code !== null) {
-            const weather = getWeatherDescription(code);
-            let emoji = weather[0];
-            if (!isDay && (code === 0 || code === 1)) emoji = "🌙";
-            iconEl.textContent = emoji;
-        } else {
-            iconEl.textContent = isDay ? "🌤️" : "🌙";
-        }
+        document.getElementById("weather-icon").textContent = getWeatherIcon(code, isDay);
     } catch (error) {
         console.error("Weather loading error:", error);
     }
